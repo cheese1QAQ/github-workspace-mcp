@@ -1,0 +1,57 @@
+# =============================================================================
+# github-workspace-mcp Multi-Repository Registry (repos.example.yaml)
+# Copy to repos.yaml or manage via `gw-mcp repo add / list / remove`.
+# =============================================================================
+
+repos:
+  edge-mt-lab:
+    github: cheese1QAQ/edge-mt-lab
+    description: "2~4GB 显存预算下的前沿 LLM 轻量化与翻译系统研究"
+    default_branch: main
+    protected_branches:
+      - main
+    allowed_branch_prefixes:
+      - "notes/"
+      - "docs/"
+      - "feat/"
+      - "fix/"
+      - "research/"
+    max_file_size_kb: 512
+    blocked_extensions:
+      - ".gguf"
+      - ".safetensors"
+      - ".onnx"
+      - ".pt"
+      - ".pth"
+      - ".bin"
+      - ".ckpt"
+      - ".zip"
+      - ".tar"
+      - ".gz"
+    pages:
+      provider: cloudflare_pages # cloudflare_pages | github_pages | none
+      # Cloudflare Pages creates a preview deployment for every branch/PR automatically.
+      preview_url_template: "https://{branch_slug}.edge-mt-lab.pages.dev/{path}"
+      published_url_template: "https://edge-mt-lab.pages.dev/{path}"
+    conventions:
+      pr_template: ".github/pull_request_template.md"
+      commit_style: conventional
+    presets:
+      reading_notes:
+        enabled: true
+        reading_list: "docs/reading-list.md"
+        progress_table: "notes/README.md"
+        note_template: "notes/templates/paper-note.md"
+        notes_dir: "notes"
+        default_branch_prefix: "notes/"
+
+  # Example second repository (generic docs/blog workflow without reading_notes preset)
+  # my-notes:
+  #   github: cheese1QAQ/my-notes
+  #   description: "Personal study notes and static site"
+  #   default_branch: main
+  #   protected_branches: ["main"]
+  #   allowed_branch_prefixes: ["docs/", "post/", "notes/"]
+  #   pages:
+  #     provider: github_pages
+  #     published_url_template: "https://cheese1QAQ.github.io/my-notes/{path}"

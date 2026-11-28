@@ -1,0 +1,22 @@
+[Unit]
+Description=github-workspace-mcp (Zero-clone Remote GitHub Workspace MCP Server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__WORKDIR__
+EnvironmentFile=__ENV_FILE__
+ExecStart=__UV_BIN__ run --frozen github-workspace-mcp
+Restart=on-failure
+RestartSec=5
+
+# Hardening (localhost-only, minimal privileges)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=__DATA_DIR__ __LOG_DIR__
+
+[Install]
+WantedBy=multi-user.target

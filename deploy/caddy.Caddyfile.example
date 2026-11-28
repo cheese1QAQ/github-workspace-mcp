@@ -1,0 +1,9 @@
+# Alternative to Cloudflare Tunnel: if you ALREADY run Caddy on port 443.
+# Port 8080 stays bound strictly to 127.0.0.1 and is NEVER exposed publicly.
+
+mcp.yourdomain.com {
+    reverse_proxy 127.0.0.1:8080 {
+        # Flush immediately for MCP Streamable HTTP / SSE responses
+        flush_interval -1
+    }
+}
